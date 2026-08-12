@@ -1,0 +1,159 @@
+<template>
+    <lightning-card title="Real Estate Portfolio Manager" icon-name="custom:custom85">
+        
+        <!-- SEARCH & FILTER UTILITY BAR -->
+        <div class="slds-p-around_medium slds-theme_shade slds-border_bottom">
+            <div class="slds-grid slds-wrap slds-gutter_small slds-grid_vertical-align-end">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-p-bottom_small">
+                    <lightning-input 
+                        type="number" 
+                        label="Maximum Monthly Rent" 
+                        formatter="currency" 
+                        step="0.01"
+                        value={maxPrice} 
+                        onchange={handlePriceChange}>
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-p-bottom_small">
+                    <lightning-combobox 
+                        name="availability" 
+                        label="Availability Status" 
+                        value={availabilityStatus} 
+                        options={availabilityOptions} 
+                        onchange={handleAvailabilityChange}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-p-bottom_small">
+                    <lightning-combobox 
+                        name="furnishing" 
+                        label="Furnishing Status" 
+                        value={furnishingStatus} 
+                        options={furnishingOptions} 
+                        onchange={handleFurnishingChange}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-p-bottom_small slds-text-align_right">
+                    <lightning-button 
+                        label="Clear Filters" 
+                        variant="neutral" 
+                        icon-name="utility:refresh" 
+                        onclick={handleResetFilters}>
+                    </lightning-button>
+                </div>
+            </div>
+        </div>
+
+        <!-- EXCEPTION MESSAGE ALERTS -->
+        <template if:true={error}>
+            <div class="slds-p-around_medium slds-theme_error slds-text-color_inverse">
+                <p>An unexpected processing exception occurred: {error}</p>
+            </div>
+        </template>
+
+        <!-- PORTFOLIO TABLE CONTAINER CONTAINER -->
+        <div class="slds-p-around_medium">
+            <!-- NATIVE LIGHTNING DATATABLE IMPLEMENTATION -->
+            <div class="slds-border_top slds-border_left slds-border_right" style="height: 400px;">
+                <lightning-datatable
+                    key-field="id"
+                    data={tableData}
+                    columns={columns}
+                    hide-checkbox-column
+                    show-row-number-column
+                    is-loading={isLoading}
+                    onrowaction={handleRowAction}>
+                </lightning-datatable>
+            </div>
+
+            <!-- PAGINATION PROGRESS CONTROLS -->
+            <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-p-top_medium">
+                <div class="slds-col">
+                    <p class="slds-text-color_weak text-small">
+                        Showing page <strong>{pageNumber}</strong> of <strong>{totalExpectedPages}</strong> ({totalRecordCount} total results matched)
+                    </p>
+                </div>
+                <div class="slds-col">
+                    <lightning-button-group>
+                        <lightning-button 
+                            label="Previous" 
+                            icon-name="utility:chevronleft" 
+                            disabled={isFirstPage} 
+                            onclick={handlePreviousPage}>
+                        </lightning-button>
+                        <lightning-button 
+                            label="Next" 
+                            icon-name="utility:chevronright" 
+                            icon-position="after" 
+                            disabled={isLastPage} 
+                            onclick={handleNextPage}>
+                        </lightning-button>
+                    </lightning-button-group>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPECIFICATION DETAILS QUICK VIEW MODAL OVERLAY -->
+        <template if:true={isModalOpen}>
+            <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open slds-modal_medium">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <lightning-button-icon 
+                            icon-name="utility:close" 
+                            class="slds-modal__close" 
+                            variant="bare-inverse" 
+                            alternative-text="Close details modal" 
+                            size="large" 
+                            onclick={handleCloseModal}>
+                        </lightning-button-icon>
+                        <h2 class="slds-modal__title slds-hyphenate">{selectedProperty.record.Name} Technical Specifications</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <div class="slds-grid slds-wrap slds-gutter_large">
+                            
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                                <h3 class="slds-text-heading_small slds-m-bottom_small slds-border_bottom slds-p-bottom_xx-small">Property Parameters</h3>
+                                <lightning-record-view-form record-id={selectedProperty.record.Id} object-api-name="Property__c">
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_1-of-2 slds-p-bottom_small"><lightning-output-field field-name="Type__c"></lightning-output-field></div>
+                                        <div class="slds-col slds-size_1-of-2 slds-p-bottom_small"><lightning-output-field field-name="Rent__c"></lightning-output-field></div>
+                                        <div class="slds-col slds-size_1-of-2 slds-p-bottom_small"><lightning-output-field field-name="Status__c"></lightning-output-field></div>
+                                        <div class="slds-col slds-size_1-of-2 slds-p-bottom_small"><lightning-output-field field-name="Furnishing_Status__c"></lightning-output-field></div>
+                                        <div class="slds-col slds-size_1-of-1 slds-p-bottom_small"><lightning-output-field field-name="Address__c"></lightning-output-field></div>
+                                        <div class="slds-col slds-size_1-of-3 slds-p-bottom_small"><lightning-output-field field-name="City__c"></lightning-output-field></div>
+                                        <div class="slds-col slds-size_1-of-3 slds-p-bottom_small"><lightning-output-field field-name="State__c"></lightning-output-field></div>
+                                        <div class="slds-col slds-size_1-of-3 slds-p-bottom_small"><lightning-output-field field-name="Postal_Code__c"></lightning-output-field></div>
+                                        <div class="slds-col slds-size_1-of-1 slds-p-bottom_small"><lightning-output-field field-name="Description__c"></lightning-output-field></div>
+                                    </div>
+                                </lightning-record-view-form>
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                                <h3 class="slds-text-heading_small slds-m-bottom_small slds-border_bottom slds-p-bottom_xx-small">Verified Structural Media</h3>
+                                <template if:true={hasImages}>
+                                    <div class="carousel-container">
+                                        <lightning-carousel disable-auto-scroll>
+                                            <template for:each={selectedProperty.imageUrls} for:item="url">
+                                                <lightning-carousel-image 
+                                                    key={url} 
+                                                    src={url}
+                                                    header="Property Attachment"
+                                                    alternative-text="Verified structural gallery view image asset">
+                                                </lightning-carousel-image>
+                                            </template>
+                                        </lightning-carousel>
+                                    </div>
+                                </template>
+                                <template if:false={hasImages}>
+                                    <div class="slds-align_absolute-center slds-theme_shade slds-border slds-p-around_xx-large slds-text-color_weak text-center style-empty-box">
+                                        <div>
+                                            <lightning-icon icon-name="utility:image" size="large" variant="weak"></lightning-icon>
+                                            <p class="slds-m-top_small">No binary document assets map to this record layout.</p>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+
+                        </div>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button label="Close File Manifest" variant="neutral" onclick={handleCloseModal}></lightning-button>

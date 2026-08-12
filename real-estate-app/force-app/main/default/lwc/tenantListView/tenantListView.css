@@ -1,0 +1,22 @@
+.mt-tenant-name 
+{
+    font-weight: 700 !important;
+    color: #0176d3 !important;
+}
+
+.mt-badge-neutral 
+{
+    background-color: #f3f3f3 !important;
+    color: #181818 !important;
+    padding: 0.25rem 0.5rem !important;
+    border-radius: 0.25rem !important;
+}
+
+.mt-badge-power-tenant 
+{
+    background-color: #0176d3 !important;
+    color: #ffffff !important;
+    padding: 0.25rem 0.5rem !important;
+    border-radius: 0.25rem !important;
+    font-weight: bold !important;
+}

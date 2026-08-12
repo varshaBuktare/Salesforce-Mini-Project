@@ -1,0 +1,94 @@
+/* High contrast branding stylesheets for Phase 2 Grid layouts */
+.mt-filter-panel {
+    background-color: #f4f6f9 !important;
+    border: 2px solid #d8dde6 !important;
+    border-radius: 8px !important;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05) !important;
+}
+
+.color-primary {
+    color: #0176d3 !important;
+}
+
+/* Modal Core Styling Overrides */
+.mt-modal-header {
+    background: linear-gradient(135deg, #0176d3 0%, #014486 100%) !important;
+    border-top-left-radius: 8px !important;
+    border-top-right-radius: 8px !important;
+}
+
+.text-white {
+    color: #ffffff !important;
+}
+
+.mt-modal-body {
+    background-color: #fafafb !important;
+    min-height: 400px !important;
+}
+
+/* Image Presentation Space Configs */
+.mt-carousel-box {
+    border: 2px dashed #0176d3 !important;
+    background-color: #ffffff !important;
+    border-radius: 6px !important;
+    padding: 10px !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
+    overflow: hidden !important;
+}
+
+.mt-no-image-panel {
+    height: 300px !important;
+    background-color: #f3f3f3 !important;
+    border-radius: 4px !important;
+}
+
+/* Detail Panel Configs */
+.mt-specs-sheet {
+    background-color: #ffffff !important;
+    border: 1px solid #dddbda !important;
+    border-radius: 6px !important;
+    padding: 20px !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05) !important;
+}
+
+.mt-specs-title {
+    color: #014486 !important;
+    border-bottom: 2px solid #0176d3 !important;
+    padding-bottom: 5px !important;
+}
+
+.mt-spec-line {
+    padding: 8px 0 !important;
+    border-bottom: 1px solid #f3f3f3 !important;
+    font-size: 13px !important;
+}
+
+.mt-price-tag {
+    font-size: 16px !important;
+    color: #2e844a !important;
+    font-weight: 700 !important;
+}
+
+.mt-desc-box {
+    background-color: #f9f9fa !important;
+    padding: 12px !important;
+    border-left: 4px solid #0176d3 !important;
+    border-radius: 2px !important;
+}
+
+.mt-modal-footer {
+    border-bottom-left-radius: 8px !important;
+    border-bottom-right-radius: 8px !important;
+    background-color: #f4f6f9 !important;
+}
+
+.mt-close-btn {
+    border: 1px solid #0176d3 !important;
+    color: #0176d3 !important;
+    font-weight: bold !important;
+}
+
+.mt-close-btn:hover {
+    background-color: #0176d3 !important;
+    color: #ffffff !important;
+}

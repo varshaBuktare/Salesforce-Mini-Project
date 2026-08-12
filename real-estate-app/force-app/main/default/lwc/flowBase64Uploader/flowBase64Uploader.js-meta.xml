@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+ <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <!-- 🆕 NEW PROPERTIES FOR MULTI-FILE UPLOADING -->
+            <property name="filesJsonOutput" type="String" role="outputOnly" label="Structured Files JSON Data Output String"/>
+            <property name="hasUploadedFiles" type="Boolean" role="outputOnly" label="Has Uploaded Files Boolean Flag"/>
+
+            <!-- 🛑 KEEP TEMPORARILY TO PREVENT DEPLOYMENT BLOCK ERRORS -->
+            <property name="fileNamesCollection" type="String[]" role="outputOnly" label="(Old) File Names"/>
+            <property name="base64DataCollection" type="String[]" role="outputOnly" label="(Old) Base64 Data"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

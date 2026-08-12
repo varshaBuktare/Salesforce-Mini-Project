@@ -1,0 +1,132 @@
+<template>
+    <lightning-card title="Property Portfolio Directory" icon-name="standard:home">
+        
+        <!-- Updated Filter & Creation Action Deck Bar Alignment -->
+        <div slot="actions" class="slds-grid slds-grid_vertical-align-center">
+            
+            <!-- ➕ ADDED: New Property Action Trigger Button -->
+            <lightning-button 
+                label="New Property" 
+                variant="brand" 
+                onclick={openCreationModal} 
+                icon-name="utility:add"
+                class="slds-m-right_x-small">
+            </lightning-button>
+
+            <lightning-button 
+                label="Use My Location" 
+                variant="neutral" 
+                onclick={getUserCoordinates} 
+                icon-name="utility:location"
+                class="slds-m-right_x-small">
+            </lightning-button>
+
+            <lightning-button-menu 
+                alternative-text="Show Filter Configuration Options" 
+                menu-alignment="right" 
+                icon-name="utility:filterList" 
+                variant="border-filled">
+                
+                <div class="slds-p-around_small slds-text-title_caps font-weight-bold">Availability Status</div>
+                <template for:each={statusOptions} for:item="opt">
+                    <lightning-menu-item 
+                        key={opt.value}
+                        label={opt.label} 
+                        value={opt.value}
+                        checked={opt.isSelected}
+                        prefix-icon-name={opt.icon}
+                        onselect={handleStatusSelect}>
+                    </lightning-menu-item>
+                </template>
+
+                <div class="slds-p-around_small slds-text-title_caps font-weight-bold slds-border_top">Furnishing Status</div>
+                <template for:each={furnishingOptions} for:item="opt">
+                    <lightning-menu-item 
+                        key={opt.value}
+                        label={opt.label} 
+                        value={opt.value}
+                        checked={opt.isSelected}
+                        prefix-icon-name={opt.icon}
+                        onselect={handleFurnishingSelect}>
+                    </lightning-menu-item>
+                </template>
+            </lightning-button-menu>
+
+            <lightning-button 
+                label="Clear" 
+                variant="base" 
+                onclick={handleClearFilters} 
+                class="slds-m-left_small slds-p-right_medium">
+            </lightning-button>
+        </div>
+
+        <!-- Numeric Custom Inputs -->
+        <div class="slds-p-horizontal_medium slds-p-bottom_small slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input type="number" label="Maximum Monthly Rent" formatter="currency" value={maxRent} onchange={handleRentChange} placeholder="Enter max price..."></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input type="number" label="Nearby Range (km)" value={maxDistance} onchange={handleDistanceChange} placeholder="Enter range in km..."></lightning-input>
+            </div>
+        </div>
+
+        <!-- Portfolio Records Display Workspace Table Layer -->
+        <div class="slds-p-around_medium">
+            <template if:true={properties.length}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={properties}
+                    columns={columns}
+                    hide-checkbox-column>
+                </lightning-datatable>
+            </template>
+            
+            <template if:false={properties.length}>
+                <div class="slds-align_absolute-center slds-p-around_large slds-text-color_weak">
+                    No active property records found matching your filters.
+                </div>
+            </template>
+        </div>
+
+        <!-- Footnote Pagination Element Segment Layout -->
+        <div slot="footer" class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+            <div class="slds-text-color_weak">
+                Page {pageNumber} of {totalPages}
+            </div>
+            <div class="slds-button-group" role="group">
+                <lightning-button label="Previous" icon-name="utility:chevronleft" disabled={isFirstPage} onclick={handlePrevious}></lightning-button>
+                <lightning-button label="Next" icon-name="utility:chevronright" icon-position="right" disabled={isLastPage} onclick={handleNext}></lightning-button>
+            </div>
+        </div>
+
+    </lightning-card>
+
+    <!-- ➕ ADDED: Modal Overlay Wrapper holding your Flow Engine Screen Component -->
+    <template if:true={isModalOpen}>
+        <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <lightning-button-icon 
+                        icon-name="utility:close" 
+                        alternative-text="Close Modal Window" 
+                        class="slds-modal__close" 
+                        variant="bare-inverse" 
+                        size="large" 
+                        onclick={closeCreationModal}>
+                    </lightning-button-icon>
+                    <h2 class="slds-text-heading_medium slds-hyphenate">Create New Managed Property</h2>
+                </header>
+               <!-- Modal structural content wrapper at the bottom of your file layout -->
+                <div class="slds-modal__content slds-p-around_medium">
+                     <!-- 🔄 UPDATED: Directly bound onto your reactive flowApiName property -->
+                        <lightning-flow 
+                                        flow-api-name={flowApiName} 
+                                        onstatuschange={handleFlowStatusChange}>
+                        </lightning-flow>
+                </div>
+
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+</template>

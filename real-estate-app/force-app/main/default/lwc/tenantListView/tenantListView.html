@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title="MallowTech Tenants Ledger" icon-name="custom:custom15">
+        <div class="slds-var-p-around_medium">
+            <template if:true={tenantData}>
+                <div style="height: 350px;">
+                    <lightning-datatable
+                        key-field="Id"
+                        data={tenantData}
+                        columns={columns}
+                        hide-checkbox-column="true">
+                    </lightning-datatable>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
+

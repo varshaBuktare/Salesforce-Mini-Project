@@ -1,0 +1,19 @@
+<template>
+    <lightning-card title="Property Location Map" icon-name="utility:location">
+        <template if:true={mapMarkers.length}>
+            <div class="map-wrapper">
+                <lightning-map 
+                    map-markers={mapMarkers} 
+                    zoom-level="15"
+                    list-view="hidden">
+                </lightning-map>
+            </div>
+        </template>
+        
+        <template if:false={mapMarkers.length}>
+            <div class="slds-align_absolute-center slds-p-vertical_large slds-text-color_weak">
+                Resolving geolocational layout data metrics...
+            </div>
+        </template>
+    </lightning-card>
+</template>

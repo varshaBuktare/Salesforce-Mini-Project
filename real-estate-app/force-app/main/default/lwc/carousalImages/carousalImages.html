@@ -1,0 +1,16 @@
+<template>
+    <lightning-card icon-name="utility:image">
+        <div class="slds-align_absolute-center" style="height:0.5px">
+            
+            <lightning-carousel>
+              <template for:each={carouselImages} for:item="item">
+                <lightning-carousel-image
+                    key={item.id}
+                    src={item.src}>
+                </lightning-carousel-image>
+              </template>
+            </lightning-carousel>
+
+        </div>
+    </lightning-card>
+</template>

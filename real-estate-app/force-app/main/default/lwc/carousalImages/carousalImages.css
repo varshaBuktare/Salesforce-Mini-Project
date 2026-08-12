@@ -1,0 +1,16 @@
+/* 1. Hides the bottom navigation dots panel */
+lightning-carousel::part(indicators) {
+    display: none !important;
+}
+
+/* 2. Completely removes the empty text/description container below the image */
+lightning-carousel-image::part(content) {
+    display: none !important;
+}
+
+/* 3. Forces the wrapper to tightly fit the image height with no extra room */
+lightning-carousel-image::part(image) {
+    height: auto !important;
+    max-height: 350px; /* Optional: Sets a maximum height for your slider */
+    object-fit: cover;
+}

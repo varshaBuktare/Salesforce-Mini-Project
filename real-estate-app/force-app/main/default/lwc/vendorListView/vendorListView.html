@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title="MallowTech Vendor Workspace" icon-name="custom:custom90">
+        <div class="slds-var-p-around_medium">
+            <template if:true={vendorData}>
+                <div style="height: 350px;">
+                    <lightning-datatable
+                        key-field="Id"
+                        data={vendorData}
+                        columns={columns}
+                        hide-checkbox-column="true">
+                    </lightning-datatable>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
+

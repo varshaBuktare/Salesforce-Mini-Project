@@ -1,0 +1,14 @@
+<template>
+    <lightning-card title="Document Management" icon-name="doctype:pdf">
+        <div class="slds-var-p-around_medium slds-align_absolute-center">
+            <!-- Button stays locked until the library script is fully safely loaded -->
+            <lightning-button 
+                variant="brand" 
+                label="Download Official Lease PDF" 
+                icon-name="utility:download" 
+                disabled={isLibraryLoading} 
+                onclick={handleDownload}>
+            </lightning-button>
+        </div>
+    </lightning-card>
+</template>

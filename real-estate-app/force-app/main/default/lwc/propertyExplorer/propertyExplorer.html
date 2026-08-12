@@ -1,0 +1,91 @@
+<template>
+    <lightning-card title="Property Explorer Dashboard" icon-name="custom:custom24">
+        
+        <!-- Search & Filter Controls Ribbon Header -->
+        <div class="slds-grid slds-wrap slds-gutters slds-p-horizontal_medium slds-m-bottom_medium">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                <lightning-input 
+                    type="number" 
+                    label="Maximum Budget (Rent)" 
+                    formatter="currency" 
+                    value={maxPrice} 
+                    onchange={handlePriceChange}>
+                </lightning-input>
+            </div>
+            
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                <lightning-combobox 
+                    name="status" 
+                    label="Availability Status" 
+                    value={statusFilter} 
+                    options={statusOptions} 
+                    onchange={handleStatusChange}>
+                </lightning-combobox>
+            </div>
+            
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                <lightning-combobox 
+                    name="furnishing" 
+                    label="Furnishing Level" 
+                    value={furnishingFilter} 
+                    options={furnishingOptions} 
+                    onchange={handleFurnishingChange}>
+                </lightning-combobox>
+            </div>
+            
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                <lightning-input 
+                    type="number" 
+                    label="Proximity Range Limit (km)" 
+                    value={distanceFilter} 
+                    onchange={handleDistanceChange}
+                    disabled={locationDisabled}>
+                </lightning-input>
+            </div>
+        </div>
+
+        <!-- Tabular Presentation Layer -->
+        <div class="slds-p-horizontal_medium">
+            <template if:true={hasRecords}>
+                <div class="table-wrapper">
+                    <lightning-datatable
+                        key-field="id"
+                        data={properties}
+                        columns={columns}
+                        hide-checkbox-column
+                        onrowaction={handleRowAction}>
+                    </lightning-datatable>
+                </div>
+
+                <!-- Server-Side Pagination Controller HUD Bar -->
+                <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-m-top_medium">
+                    <div class="slds-text-color_weak">
+                        Viewing Page {pageNumber} of {totalPageCount} ({totalCount} total assets filtered)
+                    </div>
+                    <div class="slds-button-group" role="group">
+                        <lightning-button 
+                            label="Previous Page" 
+                            icon-name="utility:chevronleft" 
+                            onclick={handlePagePrevious} 
+                            disabled={isFirstPage}>
+                        </lightning-button>
+                        <lightning-button 
+                            label="Next Page" 
+                            icon-name="utility:chevronright" 
+                            icon-position="right" 
+                            onclick={handlePageNext} 
+                            disabled={isLastPage}>
+                        </lightning-button>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Conditional Zero State Box Fallback -->
+            <template if:false={hasRecords}>
+                <div class="slds-align_absolute-center slds-p-vertical_xx-large slds-text-heading_small slds-text-color_weak">
+                    No active property records discovered matching your current filter specifications.
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

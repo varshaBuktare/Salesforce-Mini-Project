@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+     <isExposed>true</isExposed>
+    <masterLabel>Property Record Map</masterLabel>
+    <description>Displays the precise geolocation of a property on its individual record page.</description>
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <!-- Restricts visibility to make sure it can only be placed on the Property object -->
+            <objects>
+                <object>Property__c</object>
+            </objects>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

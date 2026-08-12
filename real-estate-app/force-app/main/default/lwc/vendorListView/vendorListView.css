@@ -1,0 +1,25 @@
+.mt-vendor-avail-free 
+{
+    background-color: #2e844a !important;
+    color: #ffffff !important;
+    padding: 0.25rem 0.5rem !important;
+    border-radius: 0.25rem !important;
+    font-weight: bold !important;
+}
+
+.mt-vendor-avail-busy 
+{
+    background-color: #b07d00 !important;
+    color: #ffffff !important;
+    padding: 0.25rem 0.5rem !important;
+    border-radius: 0.25rem !important;
+}
+
+.mt-vendor-avail-maxed 
+{
+    background-color: #ea001e !important;
+    color: #ffffff !important;
+    padding: 0.25rem 0.5rem !important;
+    border-radius: 0.25rem !important;
+    font-weight: bold !important;
+}

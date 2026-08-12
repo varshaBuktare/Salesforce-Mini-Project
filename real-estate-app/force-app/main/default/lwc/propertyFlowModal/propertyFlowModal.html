@@ -1,0 +1,59 @@
+<template>
+    <!-- 1. The Global Display Button Asset Grid -->
+    <div class="slds-clearfix slds-var-m-vertical_small">
+        <div class="slds-float_right">
+            <lightning-button 
+                variant="brand" 
+                label="New Property" 
+                icon-name="utility:add" 
+                title="Click to launch new property registration window"
+                onclick={handleButtonClick}>
+            </lightning-button>
+        </div>
+    </div>
+
+    <!-- 2. The Controlled Backdrop Modal Layer -->
+    <template if:true={isModalOpen}>
+        <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open slds-modal_small">
+            <div class="slds-modal__container">
+                
+                <!-- Header Control Strip -->
+                <header class="slds-modal__header">
+                    <lightning-button-icon 
+                        icon-name="utility:close" 
+                        alternative-text="Dismiss" 
+                        variant="bare-inverse" 
+                        class="slds-modal__close" 
+                        onclick={handleCloseModal}>
+                    </lightning-button-icon>
+                    <h2 class="slds-text-heading_medium slds-hyphenate slds-font-weight_bold">
+                        🏠 MallowTech Property Management System
+                    </h2>
+                </header>
+
+                <!-- Modal Active Workspace Frame -->
+                <div class="slds-modal__content slds-var-p-around_medium">
+                    <!-- Enforces clean responsive flow rendering loops -->
+                    <div class="slds-box slds-theme_default">
+                        <!-- Ensure 'Create_Property_Flow' matches your active Screen Flow API Name -->
+                        <lightning-flow 
+                            flow-api-name="Create_Property_Flow"
+                            onstatuschange={handleFlowStatusChange}>
+                        </lightning-flow>
+                    </div>
+                </div>
+
+                <!-- Footer Context Banner -->
+                <footer class="slds-modal__footer slds-theme_shade">
+                    <p class="slds-text-align_left slds-text-color_weak slds-text-body_small">
+                        * Note: Structural property layout photos and primary address inputs are strictly required fields.
+                    </p>
+                </footer>
+
+            </div>
+        </section>
+        
+        <!-- Standard Lightning Backdrop Filter element -->
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+</template>

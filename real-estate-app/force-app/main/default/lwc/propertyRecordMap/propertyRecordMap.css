@@ -1,0 +1,4 @@
+.map-wrapper {
+    padding: var(--slds-g-spacing-small);
+    border-radius: var(--slds-g-radius-border-default);
+}
